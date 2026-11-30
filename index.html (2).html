@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERWEAVE — Modern Polyester Apparel & Garment Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F8F6F1',
+            sand: '#EFECE6',
+            charcoal: '#1A1A1A',
+            muted: '#5C5B57',
+            sage: '#4A5D4E',
+            sageLight: '#E8EDE9',
+            terracotta: '#C86D51',
+            terracottaLight: '#F7EBE7',
+            hairline: '#E2DFD7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F6F1;
+      color: #1A1A1A;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .woven-bg {
+      background-image:
+        radial-gradient(rgba(74, 93, 78, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(200, 109, 81, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4A5D4E 0%, #7B8E7E 35%, #D99B52 65%, #C86D51 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -7px;
+      background-color: #1A1A1A;
+      border: 3px solid #F8F6F1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .care-tab-btn.active {
+      background-color: #1A1A1A;
+      color: #F8F6F1;
+      border-color: #1A1A1A;
+    }
+    .care-tab-btn.active svg {
+      stroke: #F8F6F1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage selection:text-white">
+
+  <header class="sticky top-0 z-50 bg-alabaster/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full border border-charcoal flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.5">
+            <path d="M4 12C8 6 16 6 20 12C16 18 8 18 4 12Z" />
+            <path d="M12 4C18 8 18 16 12 20C6 16 6 8 12 4Z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-wider text-charcoal block leading-none">AETHERWEAVE</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-muted font-medium">Garment Care Studio</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#pengenalan" class="hover:text-charcoal transition-colors">Mengenal Polyester</a>
+        <a href="#panduan-perawatan" class="hover:text-charcoal transition-colors">Panduan Perawatan</a>
+        <a href="#larangan-tips" class="hover:text-charcoal transition-colors">Larangan &amp; Tips</a>
+        <a href="#perbandingan" class="hover:text-charcoal transition-colors">Perbandingan Bahan</a>
+        <a href="#faq" class="hover:text-charcoal transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#panduan-perawatan" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold tracking-wide hover:bg-sage transition-colors">
+          <span>Mulai Merawat</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg border border-hairline text-charcoal hover:bg-sand">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-alabaster border-b border-hairline px-5 py-4 space-y-3 text-sm font-medium">
+      <a href="#pengenalan" class="block py-1.5 text-charcoal hover:text-sage">Mengenal Polyester</a>
+      <a href="#panduan-perawatan" class="block py-1.5 text-charcoal hover:text-sage">Panduan Perawatan</a>
+      <a href="#larangan-tips" class="block py-1.5 text-charcoal hover:text-sage">Larangan &amp; Tips</a>
+      <a href="#perbandingan" class="block py-1.5 text-charcoal hover:text-sage">Perbandingan Bahan</a>
+      <a href="#faq" class="block py-1.5 text-charcoal hover:text-sage">FAQ</a>
+    </div>
+  </header>
+
+  <section class="relative woven-bg border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight border border-sage/20 text-sage text-xs font-semibold tracking-wider uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          <span>Official Garment Care Handbook</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal leading-[1.12] tracking-tight">
+          Merawat Serat Modern agar Tetap <span class="italic font-normal text-sage">Nyaman, Rapi,</span> dan Tahan Lama.
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+          Setiap koleksi <strong class="text-charcoal font-semibold">AETHERWEAVE</strong> dirancang menggunakan tenunan polyester berpresisi tinggi. Pelajari langkah perawatan yang tepat agar kelembutan kain, ketajaman warna, dan struktur potongan pakaian Anda terjaga bertahun-tahun.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#panduan-perawatan" class="px-6 py-3.5 rounded-full bg-charcoal text-alabaster text-sm font-semibold hover:bg-sage transition-all shadow-sm">
+            Baca Panduan Perawatan
+          </a>
+          <a href="#pengenalan" class="px-6 py-3.5 rounded-full border border-charcoal/30 text-charcoal text-sm font-semibold hover:bg-sand transition-all">
+            Kenali Bahan Polyester
+          </a>
+        </div>
+
+        <div class="pt-6 border-t border-hairline grid grid-cols-3 gap-4 max-w-lg">
+          <div>
+            <p class="font-serif text-2xl font-bold text-charcoal">30&deg;C</p>
+            <p class="text-xs text-muted">Suhu Cuci Ideal</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-charcoal">No Bleach</p>
+            <p class="text-xs text-muted">Hindari Pemutih Klorin</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-charcoal">&le; 110&deg;C</p>
+            <p class="text-xs text-muted">Setrika Suhu Rendah</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 reveal">
+        <div class="relative rounded-2xl overflow-hidden border border-hairline bg-sand shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80"
+            alt="Koleksi Pakaian Polyester Minimalis AETHERWEAVE"
+            class="w-full h-[430px] object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-alabaster/95 backdrop-blur-sm border border-hairline">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-sage font-bold">Material Spesifikasi</p>
+                <p class="font-serif text-lg font-semibold text-charcoal">100% Micro-Twill Polyester</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-sand text-xs font-semibold text-charcoal border border-hairline">Wrinkle-Resistant</span>
+            </div>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">
+              Serat sintetis berpori mikro yang ringan, sejuk di kulit, cepat kering, dan tidak mudah menyusut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pengenalan" class="py-16 md:py-24 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-14 reveal">
+        <div class="lg:col-span-5">
+          <span class="text-xs uppercase tracking-[0.2em] text-sage font-bold block mb-2">01 / Mengenal Serat</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+            Apa Itu Bahan Polyester Modern?
+          </h2>
+        </div>
+        <div class="lg:col-span-7 space-y-4 text-muted text-sm sm:text-base leading-relaxed">
+          <p>
+            <strong class="text-charcoal font-semibold">Polyester</strong> adalah serat tekstil berbasis polimer yang dipintal menjadi benang halus berdaya tahan tinggi. Dalam industri fashion modern—termasuk varian <strong class="text-charcoal font-semibold">Recycled Polyester (rPET)</strong>—teknologi tenun mikro membuat kain terasa jauh lebih lembut, jatuh dengan anggun (<em>drape</em>), serta memiliki sirkulasi udara yang nyaman untuk aktivitas harian.
+          </p>
+          <p>
+            Berbeda dengan serat alami yang mudah menyerap air secara berlebihan dan mengkerut setelah dicuci, serat polyester bersifat <em>hidrofobik</em> sehingga bentuk pakaian tetap stabil meski sering digunakan.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 reveal">
+        <div class="p-6 rounded-2xl bg-sand/70 border border-hairline">
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-1.5">Tahan Kusut</h3>
+          <p class="text-xs text-muted leading-relaxed">Serat elastis kembali ke bentuk semula, meminimalkan kebutuhan menyetrika setiap hari.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-sand/70 border border-hairline">
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-1.5">Cepat Kering</h3>
+          <p class="text-xs text-muted leading-relaxed">Tidak menahan air di dalam inti serat, sehingga kering dalam waktu singkat cukup diangin-anginkan.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-sand/70 border border-hairline">
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-1.5">Warna Awet</h3>
+          <p class="text-xs text-muted leading-relaxed">Pigmen warna terkunci rapat pada serat polimer sehingga tidak mudah pudar meski dicuci berkali-kali.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-sand/70 border border-hairline">
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-1.5">Kuat &amp; Stabil</h3>
+          <p class="text-xs text-muted leading-relaxed">Tahan terhadap tarikan, tidak mudah melar, menyusut, maupun lapuk karena kelembapan.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-sand/70 border border-hairline">
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-1.5">Praktis Dirawat</h3>
+          <p class="text-xs text-muted leading-relaxed">Tidak memerlukan perawatan rumit atau dry-clean rutin untuk menjaga tampilannya tetap prima.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panduan-perawatan" class="py-16 md:py-24 bg-sand/50 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-sage font-bold block mb-2">02 / Ritual Perawatan</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-3">
+          Panduan Lengkap Merawat Polyester
+        </h2>
+        <p class="text-sm sm:text-base text-muted">
+          Pilih langkah perawatan di bawah ini untuk melihat instruksi detail mulai dari pencucian hingga penyimpanan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8 reveal" role="tablist">
+        <button onclick="selectCareStep(0)" id="care-btn-0" class="care-tab-btn active p-4 rounded-2xl border border-hairline bg-alabaster text-charcoal text-xs font-bold transition-all">1. Mencuci</button>
+        <button onclick="selectCareStep(1)" id="care-btn-1" class="care-tab-btn p-4 rounded-2xl border border-hairline bg-alabaster text-charcoal text-xs font-bold transition-all">2. Suhu Air</button>
+        <button onclick="selectCareStep(2)" id="care-btn-2" class="care-tab-btn p-4 rounded-2xl border border-hairline bg-alabaster text-charcoal text-xs font-bold transition-all">3. Mengeringkan</button>
+        <button onclick="selectCareStep(3)" id="care-btn-3" class="care-tab-btn p-4 rounded-2xl border border-hairline bg-alabaster text-charcoal text-xs font-bold transition-all">4. Menyetrika</button>
+        <button onclick="selectCareStep(4)" id="care-btn-4" class="care-tab-btn col-span-2 sm:col-span-1 p-4 rounded-2xl border border-hairline bg-alabaster text-charcoal text-xs font-bold transition-all">5. Menyimpan</button>
+      </div>
+
+      <div id="care-detail-panel" class="bg-alabaster rounded-3xl border border-hairline p-6 sm:p-10 shadow-sm reveal">
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold" id="care-badge">LANGKAH 01 &bull; PENCUCIAN LEMBUT</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal" id="care-title">Cara Mencuci Pakaian Polyester yang Benar</h3>
+          <p class="text-sm sm:text-base text-muted leading-relaxed" id="care-desc">
+            Pisahkan pakaian berwarna gelap dan terang, lalu balik bagian dalam pakaian ke luar sebelum dicuci untuk melindungi permukaan serat dari gesekan.
+          </p>
+          <ul class="space-y-2.5 pt-2 text-sm text-charcoal" id="care-checklist"></ul>
+        </div>
+      </div>
+
+      <div class="mt-10 bg-alabaster rounded-3xl border border-hairline p-6 sm:p-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-sage font-bold">Simulasi Interaktif</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mt-1">Cek Dampak Suhu Air Terhadap Serat Polyester</h3>
+          </div>
+          <div class="flex items-center gap-3 bg-sand px-4 py-2 rounded-2xl border border-hairline">
+            <span class="text-xs text-muted font-medium">Suhu Air:</span>
+            <span id="temp-display" class="font-serif text-2xl font-bold text-sage">30&deg;C</span>
+          </div>
+        </div>
+
+        <input type="range" id="temp-slider" min="15" max="80" value="30" step="5" class="w-full" aria-label="Simulasi Suhu Air" />
+        <div class="flex justify-between text-[11px] font-semibold text-muted px-1 mt-2">
+          <span>15&deg;C (Dingin)</span>
+          <span>30&deg;C (Ideal)</span>
+          <span>40&deg;C (Hangat Ringan)</span>
+          <span>60&deg;C+ (Panas Berisiko)</span>
+        </div>
+        <div id="temp-feedback-box" class="mt-4 p-4 rounded-2xl bg-sageLight border border-sage/20">
+          <p id="temp-status-title" class="text-sm font-bold text-charcoal">Zona Optimal (25&deg;C – 30&deg;C): Paling Aman &amp; Efektif</p>
+          <p id="temp-status-desc" class="text-xs sm:text-sm text-muted mt-1">
+            Suhu air dingin hingga sejuk menjaga ikatan polimer tetap stabil, mengangkat keringat dan debu dengan baik bersama deterjen cair, serta mencegah kain mengkerut atau kaku.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="larangan-tips" class="py-16 md:py-24 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-6 space-y-4 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold block">03 / Hindari Kerusakan</span>
+        <h2 class="font-serif text-3xl font-semibold text-charcoal">Kesalahan Fatal Merawat Polyester</h2>
+        <div class="p-4 rounded-2xl bg-terracottaLight/60 border border-terracotta/20">
+          <h4 class="text-sm font-bold text-charcoal">Mencuci dengan Air Panas (&gt; 40&deg;C)</h4>
+          <p class="text-xs text-muted mt-1">Suhu tinggi melunakkan serat sintetis dan memicu penyusutan bentuk.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-terracottaLight/60 border border-terracotta/20">
+          <h4 class="text-sm font-bold text-charcoal">Menyetrika Langsung dengan Suhu Tinggi</h4>
+          <p class="text-xs text-muted mt-1">Tapak setrika panas dapat meninggalkan bekas mengilap atau melelehkan permukaan benang.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-terracottaLight/60 border border-terracotta/20">
+          <h4 class="text-sm font-bold text-charcoal">Menggunakan Pemutih Klorin</h4>
+          <p class="text-xs text-muted mt-1">Klorin melemahkan kekuatan serat dan membuat kain putih kusam kekuningan.</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-4 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-sage font-bold block">04 / Tips &amp; Trik Ekstra</span>
+        <h2 class="font-serif text-3xl font-semibold text-charcoal">Rahasia Polyester Tetap Segar</h2>
+        <div class="p-4 rounded-2xl bg-sand/70 border border-hairline">
+          <h4 class="text-sm font-bold text-charcoal">Bilas dengan Cuka Putih Encer</h4>
+          <p class="text-xs text-muted mt-1">Membantu menetralkan residu keringat dan menjaga serat tetap bernapas.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-sand/70 border border-hairline">
+          <h4 class="text-sm font-bold text-charcoal">Gunakan Garment Steamer</h4>
+          <p class="text-xs text-muted mt-1">Merapikan lipatan pakaian dengan aman tanpa menyentuhkan pelat panas langsung ke kain.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-sand/70 border border-hairline">
+          <h4 class="text-sm font-bold text-charcoal">Gantung dengan Hanger Lebar</h4>
+          <p class="text-xs text-muted mt-1">Menjaga siluet bahu kemeja atau outerwear tetap rapi di lemari.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perbandingan" class="py-16 md:py-24 bg-sand/50 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <span class="text-xs uppercase tracking-[0.2em] text-sage font-bold block mb-2">05 / Komparasi Tekstil</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-8">Polyester vs Bahan Lainnya</h2>
+      <div class="overflow-x-auto rounded-3xl border border-hairline bg-alabaster">
+        <table class="w-full text-left border-collapse min-w-[600px] text-sm">
+          <thead>
+            <tr class="border-b border-hairline bg-sand/80 text-xs uppercase text-charcoal">
+              <th class="py-4 px-6 font-bold">Aspek</th>
+              <th class="py-4 px-6 font-bold text-sage">Polyester</th>
+              <th class="py-4 px-6 font-bold">Katun</th>
+              <th class="py-4 px-6 font-bold">Linen</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            <tr>
+              <td class="py-4 px-6 font-semibold">Tahan Kusut</td>
+              <td class="py-4 px-6 text-sage font-semibold">Sangat Tinggi</td>
+              <td class="py-4 px-6 text-muted">Mudah kusut</td>
+              <td class="py-4 px-6 text-muted">Sangat mudah kusut</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 font-semibold">Waktu Kering</td>
+              <td class="py-4 px-6 text-sage font-semibold">Sangat Cepat</td>
+              <td class="py-4 px-6 text-muted">Lebih lama</td>
+              <td class="py-4 px-6 text-muted">Sedang</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6 font-semibold">Suhu Setrika</td>
+              <td class="py-4 px-6 text-sage font-semibold">Rendah (&le; 110&deg;C)</td>
+              <td class="py-4 px-6 text-muted">Tinggi</td>
+              <td class="py-4 px-6 text-muted">Tinggi + Uap</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-6">
+      <span class="text-xs uppercase tracking-[0.2em] text-sage font-bold block">06 / Pertanyaan Umum</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">FAQ Perawatan Polyester</h2>
+      <div class="space-y-4 text-sm">
+        <div class="p-5 rounded-2xl bg-sand/60 border border-hairline">
+          <p class="font-bold text-charcoal">Apakah pakaian polyester boleh dicuci di mesin cuci?</p>
+          <p class="text-muted mt-1">Boleh, gunakan mode putaran lembut (<em>delicate/gentle</em>) dengan air dingin atau maksimal 30&deg;C dan masukkan ke dalam <em>laundry bag</em>.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-sand/60 border border-hairline">
+          <p class="font-bold text-charcoal">Bagaimana cara mencegah pakaian polyester berbau keringat?</p>
+          <p class="text-muted mt-1">Segera cuci setelah dipakai berkeringat, hindari pelembut kain berlebihan, dan bilas dengan larutan cuka putih encer bila perlu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-hairline py-8 bg-sand/40 text-center text-xs text-muted">
+    <p>&copy; 2026 AETHERWEAVE. Panduan Perawatan Pakaian Polyester.</p>
+  </footer>
+
+  <script>
+    const careSteps = [
+      {
+        badge: 'LANGKAH 01 \u2022 PENCUCIAN LEMBUT',
+        title: 'Cara Mencuci Pakaian Polyester yang Benar',
+        desc: 'Pisahkan pakaian berwarna gelap dan terang, lalu balik bagian dalam pakaian ke luar sebelum dicuci untuk melindungi permukaan serat dari gesekan.',
+        items: [
+          'Gunakan deterjen cair lembut tanpa pemutih klorin.',
+          'Pilih mode pencucian lembut (gentle/delicate) atau kucek tangan perlahan.',
+          'Gunakan laundry mesh bag untuk bahan tipis atau berdetail jahitan halus.'
+        ]
+      },
+      {
+        badge: 'LANGKAH 02 \u2022 PENGATURAN SUHU AIR',
+        title: 'Suhu Air yang Disarankan untuk Mencuci',
+        desc: 'Gunakan air dingin hingga maksimal 30\u00b0C agar struktur serat polimer tetap stabil dan warna tidak memudar.',
+        items: [
+          'Suhu ideal: 20\u00b0C \u2013 30\u00b0C untuk pencucian rutin.',
+          'Hindari air panas di atas 40\u00b0C yang berisiko mengubah bentuk kain.'
+        ]
+      },
+      {
+        badge: 'LANGKAH 03 \u2022 PROSES PENGERINGAN',
+        title: 'Cara Mengeringkan Pakaian Polyester',
+        desc: 'Angin-anginkan pakaian di tempat teduh dengan sirkulasi udara baik karena polyester cepat kering secara alami.',
+        items: [
+          'Jangan memeras kain terlalu keras dengan tangan.',
+          'Hindari paparan sinar matahari langsung terlalu lama agar warna tetap tajam.'
+        ]
+      },
+      {
+        badge: 'LANGKAH 04 \u2022 PERAPIAN SERAT',
+        title: 'Cara Menyetrika agar Kain Tidak Rusak',
+        desc: 'Setrika pada suhu rendah (maksimal 110\u00b0C / mode Synthetic) atau gunakan steamer uap.',
+        items: [
+          'Balik pakaian ke bagian dalam atau lapisi kain katun tipis di atasnya.',
+          'Jaga setrika tetap bergerak agar tidak menimbulkan bekas mengilap.'
+        ]
+      },
+      {
+        badge: 'LANGKAH 05 \u2022 PENYIMPANAN LEMARI',
+        title: 'Cara Menyimpan Pakaian agar Tetap Awet',
+        desc: 'Simpan di lemari kering dan sejuk sesuai jenis potongan pakaian.',
+        items: [
+          'Gantung kemeja, dress, atau outer dengan hanger bahu lebar.',
+          'Lipat pakaian rajut (knit) agar tidak melar di bagian bahu.'
+        ]
+      }
+    ];
+
+    function selectCareStep(index) {
+      document.querySelectorAll('.care-tab-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+      const step = careSteps[index];
+      document.getElementById('care-badge').textContent = step.badge;
+      document.getElementById('care-title').textContent = step.title;
+      document.getElementById('care-desc').textContent = step.desc;
+      document.getElementById('care-checklist').innerHTML = step.items
+        .map((item) => `<li class="flex items-start gap-2"><span class="text-sage font-bold">&bull;</span><span>${item}</span></li>`)
+        .join('');
+    }
+    selectCareStep(0);
+
+    const slider = document.getElementById('temp-slider');
+    const tempDisplay = document.getElementById('temp-display');
+    const tempTitle = document.getElementById('temp-status-title');
+    const tempDesc = document.getElementById('temp-status-desc');
+
+    slider.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      tempDisplay.textContent = `${val}\u00b0C`;
+      if (val <= 30) {
+        tempTitle.textContent = 'Zona Optimal (15\u00b0C \u2013 30\u00b0C): Paling Aman & Efektif';
+        tempDesc.textContent = 'Menjaga struktur serat polyester tetap stabil, warna awet, dan kain tidak mudah berubah bentuk.';
+      } else if (val <= 40) {
+        tempTitle.textContent = 'Zona Waspada (35\u00b0C \u2013 40\u00b0C): Batas Atas Hangat Ringan';
+        tempDesc.textContent = 'Gunakan hanya bila diperlukan untuk noda tertentu dengan durasi singkat.';
+      } else {
+        tempTitle.textContent = 'Zona Risiko Tinggi (> 40\u00b0C): Tidak Disarankan';
+        tempDesc.textContent = 'Suhu panas tinggi berpotensi melunakkan serat sintetis, memicu kusut sulit hilang, dan menurunkan keawetan kain.';
+      }
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
